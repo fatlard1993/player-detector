@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""Generate Player Detector's mod menu icon: the lapis plate, sensing.
+"""Generate Player Detector's mod menu icon: a player standing on the detector,
+and the redstone beside it lit up because of them.
+
+The detector is drawn as the mod's model has it: a two pixel plate, lapis on
+top and smooth stone round the sides, its top seen at a slant. On it stands
+Steve from the chest down, cut from the default skin, and off to the right a run
+of redstone dust at full power leads to a lit redstone torch.
 
 Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow,
 the same script generated art approach as the rest of the suite. Deterministic:
 re-running produces identical bytes. Source pixels are read straight out of the
-vanilla Minecraft jar and scaled nearest neighbour, never smoothed.
+vanilla Minecraft jar (and the mod's own textures) and scaled nearest
+neighbour, never smoothed.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
@@ -197,25 +204,110 @@ def shade(px, factor):
             min(255, int(px[2] * factor)), px[3])
 
 
-PULSE = (0xE3, 0x2A, 0x1E, 0xFF)
+
+def mod_texture(name):
+    """Read one of the mod's own textures, under its assets/<id>/textures/."""
+    with open(os.path.join(HERE, "src/main/resources/assets/player-detector-justfatlard/textures/" + name), "rb") as f:
+        return decode_png(f.read())
+
+
+def paste(canvas, sprite, left, top):
+    """Lay a sprite on the canvas, its transparent pixels left out."""
+    for y, row in enumerate(sprite):
+        for x, px in enumerate(row):
+            if px[3] > 0 and 0 <= top + y < len(canvas) and 0 <= left + x < len(canvas[0]):
+                canvas[top + y][left + x] = px
+
+
+def crop(pixels, left, top, width, height):
+    return [row[left:left + width] for row in pixels[top:top + height]]
+
+
+def solid(width, height, colour):
+    return [[colour] * width for _ in range(height)]
+
+
+def outline(canvas, colour):
+    """A one pixel rim round everything opaque, so a shape holds its edge when
+    the mod menu draws the icon at 32px."""
+    h, w = len(canvas), len(canvas[0])
+    out = [row[:] for row in canvas]
+    for y in range(h):
+        for x in range(w):
+            if canvas[y][x][3]:
+                continue
+            if any(0 <= y + dy < h and 0 <= x + dx < w and canvas[y + dy][x + dx][3]
+                   for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                out[y][x] = colour
+    return out
+
+
+GROUND = (0x1A, 0x1D, 0x24, 0xFF)
+RIM = (0x0A, 0x0A, 0x0D, 0xFF)
+# Redstone dust's colour at signal 15, as the game tints it.
+POWERED = (0xFF, 0x33, 0x00)
+
+FLOOR = 28   # the row the plate sits on
+DEPTH = 3    # rows of the plate's top face seen at a slant
+
+
+def tint(px, rgb):
+    return (px[0] * rgb[0] // 255, px[1] * rgb[1] // 255, px[2] * rgb[2] // 255, px[3])
+
+
+def plate(width):
+    lapis = vanilla("block/lapis_block.png")
+    stone = vanilla("block/smooth_stone.png")
+    out = [[CLEAR] * (width + DEPTH) for _ in range(DEPTH + 2)]
+    for r in range(DEPTH):          # the lapis top, far row first
+        for x in range(width):
+            out[r][x + DEPTH - r] = lapis[r * 5][x % 16]
+    for y in range(2):              # the smooth stone front, two pixels
+        for x in range(width):
+            out[DEPTH + y][x] = shade(stone[14 + y][x % 16], 0.8)
+    for r in range(DEPTH):          # and its right hand end
+        for y in range(2):
+            out[DEPTH - r + y][width + r] = shade(stone[14 + y][r], 0.6)
+    return out
+
+
+def steve():
+    """Steve from the chest down, front on, from the default wide skin:
+    shirt with his arms hanging at his sides, then his legs. 16 x 21."""
+    skin = vanilla("entity/player/wide/steve.png")
+    out = [[CLEAR] * 16 for _ in range(21)]
+    chest = 3  # rows of shirt cut off the top, so the hands still show
+    paste(out, crop(skin, 44, 20 + chest, 4, 12 - chest), 0, 0)   # right arm front
+    paste(out, crop(skin, 20, 20 + chest, 8, 12 - chest), 4, 0)   # body front
+    paste(out, crop(skin, 36, 52 + chest, 4, 12 - chest), 12, 0)  # left arm front
+    paste(out, crop(skin, 4, 20, 4, 12), 4, 9)                    # right leg front
+    paste(out, crop(skin, 20, 52, 4, 12), 8, 9)                   # left leg front
+    return out
 
 
 def build_icon():
-    """The detector as it is built: a lapis top on a smooth stone plate, with a
-    redstone pulse rising off it - the block's whole job in one look."""
-    stone = [[shade(px, 0.8) for px in row] for row in vanilla("block/smooth_stone.png")]
-    lapis = vanilla("block/lapis_block.png")
-    icon = [row[:] for row in stone]
-    for y in range(13, 16):
-        icon[y] = lapis[y][:]
-    # The pulse: three arcs widening as they rise
-    for x in range(6, 10):
-        icon[11][x] = PULSE
-    for x, y in ((5, 9), (6, 8), (7, 8), (8, 8), (9, 8), (10, 9)):
-        icon[y][x] = PULSE
-    for x, y in ((3, 6), (4, 5), (5, 4), (6, 3), (7, 3), (8, 3), (9, 3), (10, 4), (11, 5), (12, 6)):
-        icon[y][x] = PULSE
-    return scale(icon, 8)
+    canvas = solid(32, 32, CLEAR)
+    width = 18
+    left = 1
+    p = plate(width)
+    paste(canvas, p, left, FLOOR - len(p))
+
+    # The wire: dust along the floor from the plate's end to the torch.
+    dust = vanilla("block/redstone_dust_line0.png")
+    for x in range(left + width + DEPTH - 1, 27):
+        canvas[FLOOR - 2][x] = tint(dust[7 + x % 3][8], POWERED)
+        canvas[FLOOR - 1][x] = tint(dust[3][8], (0xB0, 0x10, 0x00))
+    torch = vanilla("block/redstone_torch.png")
+    paste(canvas, torch, 19, FLOOR - 16)
+
+    # Standing on the plate, feet on the middle of its top.
+    figure = steve()
+    paste(canvas, figure, left + (width - 16) // 2 + 2, FLOOR - len(p) + 2 - len(figure))
+    canvas = outline(canvas, RIM)
+
+    ground = solid(32, 32, GROUND)
+    paste(ground, canvas, 0, 0)
+    return scale(ground, 4)
 
 
 if __name__ == "__main__":
