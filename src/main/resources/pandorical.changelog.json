@@ -3,6 +3,10 @@
     "A redstone block two pixels tall that puts out a full signal while a player stands on it. Players only, never mobs, never spectators."
   ],
   "versions": {
+    "2.0.6": [
+      "A mod menu icon: steve standing on the lapis plate, the dust beside it lit to a burning redstone torch.",
+      "Describes itself in one short line of what it adds."
+    ],
     "2.0.5": [
       "Who stands on which detector is tracked without a fresh map every tick, and forgotten when the server stops."
     ],
