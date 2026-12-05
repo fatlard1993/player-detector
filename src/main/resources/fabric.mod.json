@@ -3,7 +3,7 @@
   "id": "player-detector-justfatlard",
   "version": "${version}",
   "name": "Player Detector",
-  "description": "A block that detects nearby players and emits a redstone signal",
+  "description": "A thin plate that gives a redstone signal while a player stands on it, and only a player",
   "authors": [
     "justfatlard"
   ],
