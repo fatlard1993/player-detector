@@ -21,9 +21,7 @@ Lapis lazuli over redstone over a smooth stone slab, in one column, makes one Pl
 
 ## Pandorical
 
-Player Detector registers its block and item models through Pandorical's content sync. **Pandorical is required on the server.**
-
-**The Pandorical mod must be installed client-side** to see the Player Detector block and item rendered with their custom textures. Without it, the block still functions (emits redstone signal when a player stands on it), but a connecting client cannot see it rendered correctly.
+Player Detector goes on the server only, and **Pandorical is required there and on every player's client**: the detector is a new block and item, and a client without Pandorical has no entry for them.
 
 ## Development
 
