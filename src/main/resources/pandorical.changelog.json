@@ -3,6 +3,9 @@
     "A redstone block two pixels tall that puts out a full signal while a player stands on it. Players only, never mobs, never spectators."
   ],
   "versions": {
+    "2.0.7": [
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+    ],
     "2.0.6": [
       "A mod menu icon: steve standing on the lapis plate, the dust beside it lit to a burning redstone torch.",
       "Describes itself in one short line of what it adds."
