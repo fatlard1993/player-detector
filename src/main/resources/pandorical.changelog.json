@@ -3,6 +3,9 @@
     "A redstone block two pixels tall that puts out a full signal while a player stands on it. Players only, never mobs, never spectators."
   ],
   "versions": {
+    "2.0.8": [
+      "The demo's guide is Watcher as a villager, where npcd is installed."
+    ],
     "2.0.7": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
