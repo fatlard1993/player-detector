@@ -14,11 +14,11 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "player-detector-justfatlard";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -28,7 +28,7 @@ public class Main implements ModInitializer {
 	public static final PlayerDetector PLAYER_DETECTOR_BLOCK = new PlayerDetector(
 		BlockBehaviour.Properties.of()
 			.strength(2.0f, 3.0f)
-			.sound(SoundType.STONE)
+			.sound(BlockSoundSets.STONE)
 			.setId(ResourceKey.create(Registries.BLOCK, PLAYER_DETECTOR_ID))
 	);
 
