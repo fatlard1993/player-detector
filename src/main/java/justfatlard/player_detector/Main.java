@@ -4,16 +4,15 @@ import justfatlard.pandorical.api.BlockRegistration;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -53,16 +52,9 @@ public class Main implements ModInitializer {
 		);
 		Registry.register(BuiltInRegistries.ITEM, PLAYER_DETECTOR_ID, playerDetectorItem);
 
-		ResourceKey<CreativeModeTab> tabKey = ResourceKey.create(
-			Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "player_detector"));
-		CreativeModeTab group = FabricCreativeModeTab.builder()
-			.title(Component.literal("Player Detector"))
-			.icon(() -> new ItemStack(playerDetectorItem))
-			.displayItems((context, entries) -> {
-				entries.accept(new ItemStack(playerDetectorItem));
-			})
-			.build();
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, group);
+		// Stood on like a pressure plate, so after the last of them
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS)
+			.register(output -> output.insertAfter(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, playerDetectorItem));
 
 		// Guarantees the powered-to-unpowered transition even when the leaving player was
 		// the only thing keeping the detector's chunk ticking (see DetectorTracker)
