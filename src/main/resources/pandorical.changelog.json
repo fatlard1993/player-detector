@@ -3,6 +3,9 @@
     "A redstone block two pixels tall that puts out a full signal while a player stands on it. Players only, never mobs, never spectators."
   ],
   "versions": {
+    "2.0.9": [
+      "The player detector is in the Redstone Blocks tab after the heavy weighted pressure plate, in place of a tab of its own."
+    ],
     "2.0.8": [
       "The demo's guide is Watcher as a villager, where npcd is installed."
     ],
