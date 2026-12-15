@@ -13,15 +13,11 @@
     "2.0.8": [
       "The demo's guide is Watcher as a villager, where npcd is installed."
     ],
-    "2.0.5": [
-      "Who stands on which detector is tracked without a fresh map every tick, and forgotten when the server stops."
-    ],
     "2.0.4": [
       "A demo to play in PvP Dimensions' onboarding."
     ],
     "2.0.0": [
-      "The detector recipe has an advancement.",
-      "The client is told what it is made of."
+      "The detector recipe has an advancement."
     ],
     "1.0.2": [
       "The signal lets go reliably, even where the chunk dropped the tick meant to switch it off.",
