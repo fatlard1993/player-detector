@@ -5,7 +5,7 @@
   "group": "Redstone",
   "versions": {
     "2.0.10": [
-      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+      "Runs on Minecraft 26.4."
     ],
     "2.0.9": [
       "The player detector is in the Redstone Blocks tab after the heavy weighted pressure plate, in place of a tab of its own."
@@ -13,21 +13,14 @@
     "2.0.8": [
       "The demo's guide is Watcher as a villager, where npcd is installed."
     ],
-    "2.0.7": [
-      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
-    ],
     "2.0.6": [
-      "A mod menu icon: steve standing on the lapis plate, the dust beside it lit to a burning redstone torch.",
-      "Describes itself in one short line of what it adds."
+      "A mod menu icon: steve standing on the lapis plate, the dust beside it lit to a burning redstone torch."
     ],
     "2.0.5": [
       "Who stands on which detector is tracked without a fresh map every tick, and forgotten when the server stops."
     ],
     "2.0.4": [
       "A demo to play in PvP Dimensions' onboarding."
-    ],
-    "2.0.3": [
-      "Drop changelog notes for changes nothing in the game shows."
     ],
     "2.0.0": [
       "The detector recipe has an advancement.",
