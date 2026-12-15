@@ -1,10 +1,15 @@
 # Player Detector
 
-A Fabric mod that adds a redstone block that detects when players stand on it.
+A plate two pixels tall that gives a full redstone signal while a player stands on it, and never a mob: a door that opens for you and not for the zombie behind you.
 
-## Features
+## Screenshots
 
-- **Player Detection**: Emits a redstone signal (level 15) when a player stands on it
+![Player Detector](img.png)
+![Player Detector Recipe](img2.png)
+
+## What It Does
+
+- **Player Detection**: A full-strength signal while a player stands on it
 - **Flat Profile**: Only 2 pixels tall, similar to a pressure plate
 - **Waterloggable**: Can be placed underwater
 - **Player-Only**: Only detects players, not other entities or players in spectator mode
@@ -14,19 +19,16 @@ A Fabric mod that adds a redstone block that detects when players stand on it.
 
 Lapis lazuli over redstone over a smooth stone slab, in one column, makes one Player Detector.
 
-## Screenshots
+## For server owners
 
-![Player Detector](img.png)
-![Player Detector Recipe](img2.png)
-
-## Pandorical
+### Pandorical
 
 Player Detector goes on the server only, and **Pandorical is required there and on every player's client**: the detector is a new block and item, and a client without Pandorical has no entry for them.
 
-## Development
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

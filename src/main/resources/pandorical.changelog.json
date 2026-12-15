@@ -1,7 +1,8 @@
 {
   "overview": [
-    "A redstone block two pixels tall that puts out a full signal while a player stands on it. Players only, never mobs, never spectators."
+    "A plate two pixels tall that gives a full redstone signal while a player stands on it, and never a mob: a door that opens for you and not for the zombie behind you."
   ],
+  "group": "Redstone",
   "versions": {
     "2.0.10": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
