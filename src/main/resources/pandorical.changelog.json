@@ -4,9 +4,6 @@
   ],
   "group": "Redstone",
   "versions": {
-    "2.0.10": [
-      "Runs on Minecraft 26.4."
-    ],
     "2.0.9": [
       "The player detector is in the Redstone Blocks tab after the heavy weighted pressure plate, in place of a tab of its own."
     ],
