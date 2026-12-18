@@ -4,8 +4,7 @@
 
 A plate two pixels tall that gives a full redstone signal while a player stands on it, and never a mob: a door that opens for you and not for the zombie behind you.
 
-![Player Detector](img.png)
-![Player Detector Recipe](img2.png)
+![A player detector, a thin plate of blue, set on grass with a line of redstone dust leading away from it](screenshots/plate.jpg)
 
 ## What it does
 
