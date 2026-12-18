@@ -1,6 +1,6 @@
 # Player Detector
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/player-detector"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/player-detector"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 A plate two pixels tall that gives a full redstone signal while a player stands on it, and never a mob: a door that opens for you and not for the zombie behind you.
 
