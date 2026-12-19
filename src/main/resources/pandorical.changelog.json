@@ -4,6 +4,9 @@
   ],
   "group": "Redstone",
   "versions": {
+    "2.0.13": [
+      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+    ],
     "2.0.9": [
       "The player detector is in the Redstone Blocks tab after the heavy weighted pressure plate, in place of a tab of its own."
     ],
