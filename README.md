@@ -13,6 +13,7 @@ A plate two pixels tall that gives a full redstone signal while a player stands 
 - **Waterloggable**: Can be placed underwater
 - **Player-only**: Only detects players, not other entities or players in spectator mode
 - **Pickaxe**: Breaks fastest with a pickaxe, and still drops itself when broken by hand
+- **Guess who**: With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, the Player Detector can be drawn as a suspect in its Guess who game
 
 ## Crafting
 
