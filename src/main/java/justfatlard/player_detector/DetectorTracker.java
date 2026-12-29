@@ -64,9 +64,11 @@ public final class DetectorTracker {
 		current = previous;
 	}
 
-	private static GlobalPos detectorUnder(ServerPlayer player) {
+	public static GlobalPos detectorUnder(ServerPlayer player) {
 		ServerLevel world = player.level();
 		BlockPos feet = player.blockPosition();
+		// Somebody fast can be over land still being made, and asking for a block of it holds the server until it is.
+		if (world.getChunkSource().getChunkNow(feet.getX() >> 4, feet.getZ() >> 4) == null) return null;
 		for (BlockPos candidate : new BlockPos[]{feet, feet.below()}) {
 			BlockState state = world.getBlockState(candidate);
 			if (state.getBlock() == Main.PLAYER_DETECTOR_BLOCK
