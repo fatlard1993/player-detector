@@ -9,8 +9,7 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.player_detector.gametest.SmokeTest",
-			"justfatlard.player_detector.gametest.NoWaitForLand",
-			"justfatlard.player_detector.gametest.CreativeTabPlacing"
+			"justfatlard.player_detector.gametest.NoWaitForLand"
 		]
 	},
 	"depends": {

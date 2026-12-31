@@ -1,8 +1,12 @@
 package justfatlard.player_detector.gametest;
 
+import justfatlard.pandorical.gametest.CreativePlacing;
 import justfatlard.pandorical.gametest.Smoke;
+import justfatlard.player_detector.Main;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
 
 /**
  * This mod loads, its mixins bind, and a world comes up with it installed.
@@ -14,9 +18,14 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
  * worth watching for.
  */
 public final class SmokeTest implements FabricClientGameTest {
+	private static final String MOD_ID = "player-detector-justfatlard";
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		Smoke.run(context, "player-detector-justfatlard");
+		Smoke.run(context, "player-detector-justfatlard", session -> {
+			CreativePlacing.check(session, MOD_ID)
+				.after(CreativeModeTabs.REDSTONE_BLOCKS, Items.HEAVY_WEIGHTED_PRESSURE_PLATE, Main.PLAYER_DETECTOR_BLOCK)
+				.verify();
+		});
 	}
 }
